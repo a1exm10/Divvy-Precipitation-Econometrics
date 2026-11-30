@@ -10,7 +10,7 @@ This repository contains the Stata replication code and empirical write-up estim
 ## Identification & Empirical Strategy
 Using day-to-day meteorological variation conditional on **month fixed effects** and **day-of-week fixed effects** with heteroskedasticity-robust standard errors, we estimate:
 
-$$\text{total\_rides}_i = \beta_0 + \beta_1 \text{prcp}_i + \gamma \cdot \text{month}_i + \delta \cdot \text{dow}_i + \varepsilon_i$$
+$$\text{TotalRides}_i = \beta_0 + \beta_1 \text{prcp}_i + \gamma \cdot \text{month}_i + \delta \cdot \text{dow}_i + \varepsilon_i$$
 
 - **Outcome:** System-wide daily trips (mean = $10,434.93$, SD = $6,349.94$).
 - **Treatment:** Daily liquid-equivalent precipitation in inches from NOAA's Chicago O'Hare station (mean = $0.138$ in, max = $2.28$ in).
