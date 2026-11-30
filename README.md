@@ -14,13 +14,14 @@ We estimate the following model to identify the causal effect of daily precipita
 $$y_i = \beta_0 + \beta_1 \cdot \text{precipitation}_i + \gamma \cdot \text{month}_i + \delta \cdot \text{day}_i + \varepsilon_i$$
 [cite: 5]
 
-- **$y_i$** — Total daily Divvy rides across all stations on day $i$[cite: 5].
-- **$\beta_0$**: The constant/intercept, representing average daily rides on a dry Sunday in January (the base case when all dummy variables equal zero)[cite: 5].
-- **$\beta_1$**: Our coefficient of interest on precipitation, expected to be negative because higher precipitation reduces total rides taken that day[cite: 5].
-- **$\text{precipitation}_i$**: Total daily precipitation in inches (liquid-equivalent) on day $i$ from NOAA's Chicago O'Hare station; after conditioning on month and day-of-week fixed effects, remaining day-to-day variation within a month and day of the week is plausibly driven by exogenous weather systems[cite: 5].
-- **$\gamma \cdot \text{month}_i$**: A set of month fixed effects absorbing systematic seasonal variation in ridership unrelated to weather (such as January naturally having fewer riders than July regardless of precipitation)[cite: 5].
-- **$\delta \cdot \text{day}_i$**: A set of day-of-week fixed effects absorbing consistent differences in ridership across weekdays and weekends[cite: 5].
-- **$\varepsilon_i$**: The error term capturing all other factors affecting ridership on day $i$ not included in the model; regressions are estimated using heteroskedasticity-robust standard errors because ridership variance is higher during warmer/peak months when ride volume is larger[cite: 5].
+- **$y_i$**:  The total daily Divvy rides taken across all stations on day $i$[cite: 5].
+- **$\beta_0$**:  Represents average daily rides on a dry Sunday in January (the base case when all dummy variables equal zero)[cite: 5].
+- **$\beta_1$**:  Our coefficient of interest on precipitation, expected to be negative because higher precipitation reduces total rides taken that day[cite: 5].
+- **$\text{precipitation}_i$**:  Total daily precipitation in inches (liquid-equivalent) on day $i$ from NOAA's Chicago O'Hare station; after conditioning on month and day-of-week fixed effects, remaining day-to-day variation within a month and day of the week is plausibly driven by exogenous weather systems[cite: 5].
+- **$\gamma \cdot \text{month}_i$**:  A set of monthly fixed effects absorbing systematic seasonal variation in ridership unrelated to weather (such as January naturally having fewer riders than July regardless of precipitation)[cite: 5].
+- **$\delta \cdot \text{day}_i$**:  A set of day-of-week fixed effects absorbing consistent differences in ridership across weekdays and weekends[cite: 5].
+- **$\varepsilon_i$**:  The error term capturing all other factors affecting ridership on day $i$ not included in the model
+- **Methodological Notes**:  Regressions are estimated using heteroskedasticity-robust standard errors given we expect ridership variance to be higher during warmer/peak months when ride volume is larger[cite: 5]. We acknowledge the limitation of utilizing weather data centered around one location in the city, and chose O’Hare's NOAA station given it holds the most comprehensive data, and because it is used as a proxy for Chicago weather forecasts, exactly those used by riders use to make biking decisions.  
 
 ## Key Findings
 - **Baseline Effect:** Each additional inch of precipitation reduces daily ridership by **$\approx 4,399.4$ rides** ($\text{SE} = 417.1$, $t = -10.55$, $p < 0.001$; $R^2 = 0.8622$), or roughly **42%** of average daily volume.
