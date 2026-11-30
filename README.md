@@ -1,4 +1,3 @@
-# Divvy-Precipitation-Econometrics
 # Effect of Daily Precipitation on Chicago Divvy Ridership (2019)
 
 **Authors:** Alex Mogollon, Houston Weathers, Matteo Perez, Liam Harvey, Michael Heiberger  
