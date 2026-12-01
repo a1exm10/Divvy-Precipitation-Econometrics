@@ -24,10 +24,10 @@ $$y_i = \beta_0 + \beta_1 \cdot \text{precipitation}_i + \gamma \cdot \text{mont
 
 ## Key Findings
 - **Baseline Effect:** Each additional inch of precipitation reduces daily ridership by **$\approx 4,399.4$ rides** ($\text{SE} = 417.1$, $t = -10.55$, $p < 0.001$; $R^2 = 0.8622$), or roughly **42%** of average daily volume.
-- **Log Specification:** A log-outcome model yields a coefficient of **$-0.4958$** ($\text{SE} = 0.0656$, $t = -7.56$), confirming a ~42%–50% scale drop per inch.
-- **Non-Linearity:** Adding `prcp^2` shows a linear term of **$-6,858.3$** ($p < 0.001$) and a positive quadratic term of **$+1,670.6$** ($p = 0.007$), indicating the marginal deterrent effect is sharpest on initial precipitation and diminishes at higher storm levels.
-- **Seasonality & Heterogeneity:** Interacting precipitation with a warm-month indicator (April–October) shows a baseline cold-month effect of **$-2,227.9$** ($p = 0.018$) and an additional warm-month deterrent of **$-2,476.0$** ($p = 0.019$), totaling **$\approx -4,704$ rides/inch** during peak riding months.
-- **Placebo Check:** A 30-day lag of precipitation (`prcp_lag30`) is statistically insignificant ($+612.2$, $\text{SE} = 408.2$, $t = 1.50$, $p = 0.135$), supporting contemporaneous weather identification rather than seasonal confounding.
+- **Log Specification:** A logarithmic model yields a coefficient of **$-0.4958$** ($\text{SE} = 0.0656$, $t = -7.56$), affirming a ~50% scale drop per inch.
+- **Non-Linearity:** Adding `prcp^2` term revealed a linear coefficient of **$-6,858.3$** ($p < 0.001$) as well as a positive quadratic term of **$+1,670.6$** ($p = 0.007$), suggesting the marginal effect may be sharpest on initial precipitation and diminish at higher storm levels.
+- **Seasonality & Heterogeneity:** By interacting precipitation with a warm-month indicator (April–October), a baseline cold-month effect of **$-2,227.9$** ($p = 0.018$) and an additional warm-month deterrent of **$-2,476.0$** ($p = 0.019$) are captured, totaling **$\approx -4,704$ rides/inch** during peak riding months.
+- **Placebo Check:** A regression ran with a 30-day time lag of precipitation (`prcp_lag30`) returned statistically insignificant results of ($+612.2$, $\text{SE} = 408.2$, $t = 1.50$, $p = 0.135$), supporting our model's ability to capture weather identification rather than seasonal confounding.
 - **Measurement Error Note:** Using O'Hare as a citywide proxy for Chicago/lakefront weather likely introduces classical attenuation bias toward zero, making the baseline magnitude conservative.
 
 ## Repository Contents
