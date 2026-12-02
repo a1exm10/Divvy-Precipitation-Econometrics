@@ -18,7 +18,7 @@ $$y_i = \beta_0 + \beta_1 \cdot \text{precipitation}_i + \gamma \cdot \text{mont
 - **$\beta_1$**:  Our coefficient of interest on precipitation, expected to be negative because higher precipitation reduces total rides taken that day
 - **$\text{precipitation}_i$**:  Total daily precipitation in inches (liquid-equivalent) on day $i$ from NOAA's Chicago O'Hare station; after conditioning on month and day-of-week fixed effects, remaining day-to-day variation within a month and day of the week is plausibly driven by exogenous weather systems
 - **$\gamma \cdot \text{month}_i$**:  A set of monthly fixed effects absorbing systematic seasonal variation in ridership unrelated to weather (such as January naturally having fewer riders than July regardless of precipitation)
-- **$\delta \cdot \text{day}_i$**:  A set of day-of-week fixed effects absorbing consistent differences in ridership across weekdays and weekends[cite: 5].
+- **$\delta \cdot \text{day}_i$**:  A set of day-of-week fixed effects absorbing consistent differences in ridership across weekdays and weekends.
 - **$\varepsilon_i$**:  The error term capturing all other factors affecting ridership on day $i$ not included in the model
 - **Methodological Notes**:  Regressions are estimated using heteroskedasticity-robust standard errors given we expect ridership variance to be higher during warmer/peak months when ride volume is larger. We acknowledge the limitation of utilizing weather data centered around one location in the city, and chose O’Hare's NOAA station given it holds the most comprehensive data, and because it is used as a proxy for Chicago weather forecasts, exactly those used by riders use to make biking decisions.  
 
