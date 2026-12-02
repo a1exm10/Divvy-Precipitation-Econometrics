@@ -28,7 +28,17 @@ $$y_i = \beta_0 + \beta_1 \cdot \text{precipitation}_i + \gamma \cdot \text{mont
 - **Non-Linearity:** Adding `prcp^2` term revealed a linear coefficient of **$-6,858.3$** ($p < 0.001$) as well as a positive quadratic term of **$+1,670.6$** ($p = 0.007$), suggesting the marginal effect may be sharpest on initial precipitation and diminish at higher storm levels.
 - **Seasonality & Heterogeneity:** By interacting precipitation with a warm-month indicator (April–October), a baseline cold-month effect of **$-2,227.9$** ($p = 0.018$) and an additional warm-month deterrent of **$-2,476.0$** ($p = 0.019$) are captured, totaling **$\approx -4,704$ rides/inch** during peak riding months.
 - **Placebo Check:** A regression ran with a 30-day time lag of precipitation (`prcp_lag30`) returned statistically insignificant results of ($+612.2$, $\text{SE} = 408.2$, $t = 1.50$, $p = 0.135$), supporting our model's ability to capture weather identification rather than seasonal confounding.
-- **Measurement Error Note:** Using O'Hare as a citywide proxy for Chicago/lakefront weather likely introduces classical attenuation bias toward zero, making the baseline magnitude conservative.
+
+## Data & Reproducibility
+
+### Raw Data Structure & Merge Pipeline
+- **Divvy Ridership Data (`Divvy Data by Date.dta`):** Raw trip logs partitioned by `start_date`, `usertype`, `gender`, and `birthyear` (306,747 rows) are collapsed via `collapse (sum) trips, by(start_date)` into total system-wide daily trips (`total_rides`).
+- **NOAA Weather Data (`Ohare_weather.csv`):** Daily meteorological records from NOAA's Chicago O'Hare International Airport station (`USW00094846`) are converted from string dates (`YMD`) to Stata numeric dates (`%td`), retaining daily liquid-equivalent precipitation (`prcp`, capturing rain, snow, sleet, and other liquid-equivalent precipitation in inches).
+- **Final Merged Sample (`final_data.dta`):** A `1:1` merge on `start_date` yields **$N = 366$ matched daily observations** spanning **December 31, 2018 through December 31, 2019**.
+
+### Measurement Error & Attenuation Bias
+- **Single-Station Spatial Proxy:** Weather is measured at O'Hare Airport on Chicago's northwest edge, whereas Divvy trips occur across the entire city—including downtown and along the lakefront, where localized precipitation can differ from O'Hare.
+- **Classical Attenuation Toward Zero:** Because O'Hare overstates precipitation on some days and understates it on others without systematic directional bias across the year, this spatial mismatch introduces classical random measurement error in the explanatory variable, biasing $\hat{\beta}_1$ toward zero and making our estimated deterrent effect a conservative lower bound.
 
 ## Repository Contents
 - `replication.do` — Full Stata data-cleaning, merging, summary stats, and regression pipeline.
