@@ -42,4 +42,4 @@ $$y_i = \beta_0 + \beta_1 \cdot \text{precipitation}_i + \gamma \cdot \text{mont
 
 ## Repository Contents
 - `replication.do` — Full Stata data-cleaning, merging, summary stats, and regression pipeline.
-- `divvy_econometrics_paper.pdf` — Complete empirical paper with tables, figures, robustness checks, and policy/operational takeaways.
+- `Econometrics-Divvy-Causal-Analysis.pdf` — Complete empirical paper with tables, figures, robustness checks, and policy/operational takeaways.
